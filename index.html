@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Dashboard Demográfico — Grande</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<header class="top">
+  <div class="brand">
+    <h1>📊 Dashboard Demográfico — Dataset Grande</h1>
+  </div>
+  <div class="controls">
+    <label>Buscar ciudad: <input id="search" placeholder="Escribe para filtrar..."></label>
+    <label>Mostrar: <select id="limitSelect"><option value="all">Todos</option><option value="10">Top 10</option><option value="20">Top 20</option></select></label>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="card stats">
+    <h2>Indicadores</h2>
+    <div class="metrics">
+      <div class="metric"><span id="totalPop">0</span><small>Población total</small></div>
+      <div class="metric"><span id="totalMales">0</span><small>Hombres</small></div>
+      <div class="metric"><span id="totalFemales">0</span><small>Mujeres</small></div>
+      <div class="metric"><span id="avgGrowth">0%</span><small>Crecimiento promedio</small></div>
+    </div>
+  </section>
+
+  <section class="card chart" id="barCard">
+    <h2>Población por Ciudad</h2>
+    <canvas id="barChart"></canvas>
+  </section>
+
+  <section class="card chart">
+    <h2>Distribución por Edad (total)</h2>
+    <canvas id="ageChart"></canvas>
+  </section>
+
+  <section class="card chart">
+    <h2>Distribución por Género (total)</h2>
+    <canvas id="genderChart"></canvas>
+  </section>
+
+  <section class="card tableCard">
+    <h2>Listado de Ciudades</h2>
+    <div id="tableContainer"></div>
+  </section>
+</main>
+
+<footer class="footer">Hecho con ❤️ </footer>
+
+<script src="app.js"></script>
+</body>
+</html>
